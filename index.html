@@ -32,7 +32,7 @@
       ];
 
       function adicionar() {
-        const descricao = +document.querySelector("input[type=text]").value;
+        const descricao = document.querySelector("input[type=text]").value;
         const valor = +document.querySelector("input[type=number]").value;
 
         const lancamento = { descricao, valor };
@@ -48,7 +48,6 @@
 
         let saldo = 0;
         lancamentos.forEach(function (l) {
-          console.log(l);
           const tr = document.createElement("tr");
 
           const td1 = document.createElement("td");
