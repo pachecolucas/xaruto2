@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Saldo</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <hr />
+    <input type="text" placeholder="Descrição" />
+    <input type="number" placeholder="0,00" />
+    <button onclick="adicionar()">Salvar</button>
+
+    <script>
+      let lancamentos = [
+        { valor: 500, descricao: "Saldo Inicial" },
+        { valor: -100, descricao: "Restaurante" },
+        { valor: -50, descricao: "Mercado" },
+        { valor: 250, descricao: "Consultoria" },
+        { valor: -300, descricao: "Viagem" },
+      ];
+
+      function adicionar() {
+        const descricao = +document.querySelector("input[type=text]").value;
+        const valor = +document.querySelector("input[type=number]").value;
+
+        const lancamento = { descricao, valor };
+
+        lancamentos.push(lancamento);
+
+        render();
+      }
+
+      function render() {
+        const tbody = document.querySelector("tbody");
+        tbody.innerText = "";
+
+        let saldo = 0;
+        lancamentos.forEach(function (l) {
+          console.log(l);
+          const tr = document.createElement("tr");
+
+          const td1 = document.createElement("td");
+          td1.innerText = l.descricao;
+
+          const td2 = document.createElement("td");
+          td2.innerText = l.valor;
+          td2.style.textAlign = "right";
+
+          const th = document.createElement("th");
+          saldo += l.valor;
+          th.innerText = saldo;
+
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(th);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
